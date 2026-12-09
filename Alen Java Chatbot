@@ -1,0 +1,221 @@
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        boolean end = false;
+
+        System.out.println("Meet Alen. He's well, an AI");
+        System.out.println("BUT not just any other AI");
+        System.out.println("What do I mean by that? Well, why not find out yourself?");
+        System.out.println("Let's begin. Say hi (or whatever greeting you want) to Alen! (After starting you can enter 0 anytime on the main menu to end the chat)");
+        char ch = in.next().charAt(0);
+
+        while (end == false) {
+            System.out.println("\nAlen: Let's play a few games fellow user! Enter 1 to play 21 sticks, 2 to play hot or cold, 3 to play Guess the password, or 0 to end the chat:");
+            int choice = in.nextInt();
+
+            if (choice == 1) {
+                int sticks = 21;
+                System.out.println("Look who's ready to get beaten!");
+                System.out.println("So the rules are: There are 21 sticks and we both take turns picking out 1, 2 or 3 sticks depends on how many you want to take. Whoever takes the last stick loses! So you start first and best of luck! You'll need that!");
+
+                while (sticks > 0) {
+                    System.out.println("\nSticks remaining: " + sticks);
+                    System.out.print("Your turn (pick 1, 2 or 3): ");
+                    int userPick = in.nextInt();
+
+                    if (userPick < 1 || userPick > 3 || userPick > sticks) {
+                        System.out.println("Alen: No cheating on MY Home turf buddy! But nice try! Now go choose again and don't you dare CHEAT anymore!");
+                        continue;
+                    }
+
+                    sticks = sticks - userPick;
+                    if (sticks == 0) {
+                        System.out.println("Alen: AS EXPECTED! The GREAT ALEN WINS!");
+                        System.out.println("Enter 1 for a rematch, any other no. to go back to main menu:");
+                        int c = in.nextInt();
+                        if (c == 1) {
+                            sticks = 21;
+                            continue;
+                        } else {
+                            break;
+                        }
+                    }
+
+                    int alenPick = 4 - userPick;
+                    if (alenPick > sticks) {
+                        alenPick = sticks;
+                    }
+                    sticks = sticks - alenPick;
+                    System.out.println("Alen THE GREAT takes " + alenPick + " stick(s).");
+
+                    if (sticks == 0) {
+                        System.out.println("Alen: WAIT WHAT?! You actually beat me?! Ok ok Mr Lucky and Happy on wheels I NEED A REMATCH RIGHT NOW! Unless you're scared of course:");
+                        System.out.println("Enter 1 for a rematch, 2 to go back to my main menu:");
+                        int c = in.nextInt();
+                        if (c == 1) {
+                            sticks = 21;
+                            continue;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            } else if (choice == 2) {
+                int low = 1;
+                int high = 100;
+                int attempts = 10;
+                int alenGuess = 50;
+
+                System.out.println("Alen: Think of a secret number between 1 and 100, and DON'T tell me! Cuz I'm a psychic");
+                System.out.println("Alen: I'll guess your number in 10 tries. Tell me if I'm HOT (within 5), WARM (within 15), or COLD (far away)!");
+
+                while (attempts > 0) {
+                    System.out.println("\nAlen's attempts left: " + attempts);
+                    System.out.println("Alen: Hmm... is your number " + alenGuess + "? Or did you get lucky and escape?");
+                    System.out.print("Enter 1 for HOT (super close!), 2 for WARM (kinda close), 3 for COLD (far away), or 4 for BINGO (I got it!): ");
+                    int hint = in.nextInt();
+
+                    if (hint < 1 || hint > 4) {
+                        System.out.println("Alen: Hey! Give me a real clue: 1 (Hot), 2 (Warm), 3 (Cold), or 4 (Bingo)!");
+                        continue;
+                    }
+
+                    if (hint == 4) {
+                        System.out.println("Alen: BOOM! Mind officially read! Nobody hides secrets from THE GREAT ALEN!");
+                        System.out.println("Enter 1 for a rematch, or any other number to go back to the main menu:");
+                        int c = in.nextInt();
+                        if (c == 1) {
+                            low = 1;
+                            high = 100;
+                            attempts = 10;
+                            alenGuess = 50;
+                            continue;
+                        } else {
+                            break;
+                        }
+                    }
+
+                    attempts--;
+
+                    if (attempts == 0) {
+                        System.out.println("Alen: Wait... I ran out of tries?! Are you sure you didn't change your number halfway through?!");
+                        System.out.println("Enter 1 for a rematch, or any other number to go back to the main menu:");
+                        int c = in.nextInt();
+                        if (c == 1) {
+                            low = 1;
+                            high = 100;
+                            attempts = 10;
+                            alenGuess = 50;
+                            continue;
+                        } else {
+                            break;
+                        }
+                    }
+
+                    if (hint == 1) {
+                        int min = Math.max(1, alenGuess - 5);
+                        int max = Math.min(100, alenGuess + 5);
+                        int nextGuess = alenGuess;
+                        while (nextGuess == alenGuess) {
+                            nextGuess = (int)(Math.random() * (max - min + 1)) + min;
+                        }
+                        alenGuess = nextGuess;
+                        System.out.println("Alen: Ooooh HOT?! I'm right on your tail!");
+                    } else if (hint == 2) {
+                        int step = (int)(Math.random() * 10) + 6;
+                        if (Math.random() < 0.5 && alenGuess + step <= 100) {
+                            alenGuess = alenGuess + step;
+                        } else if (alenGuess - step >= 1) {
+                            alenGuess = alenGuess - step;
+                        } else {
+                            alenGuess = alenGuess + step;
+                        }
+                        System.out.println("Alen: Getting warm... let me adjust my radar! And fire some missiles real quick");
+                    } else if (hint == 3) {
+                        if (alenGuess <= 50) {
+                            low = Math.max(low, alenGuess + 15);
+                        } else {
+                            high = Math.min(high, alenGuess - 15);
+                        }
+                        if (low > high) {
+                            low = 1;
+                            high = 100;
+                        }
+                        alenGuess = (int)(Math.random() * (high - low + 1)) + low;
+                        System.out.println("Alen: COLD?! Alright, jumping across the map!");
+                    }
+                }
+            } else if (choice == 3) {
+                int pin = (int)(Math.random() * 900) + 100;
+                int d1 = pin / 100;
+                int d2 = (pin / 10) % 10;
+                int d3 = pin % 10;
+                int tries = 6;
+
+                System.out.println("Alen: Welcome to GUESS THE PASSWORD! Crack my 3-digit vault PIN (100-999) in 6 tries. If you can...which YOU CAN'T!");
+                System.out.println("Alen: After each guess, I'll tell you how many digits are in the exact right spot! Well because you can't guess without that. not everyone's GREAT LIKE ALEN!");
+
+                while (tries > 0) {
+                    System.out.println("\nTries remaining: " + tries);
+                    System.out.print("Enter 3-digit PIN: ");
+                    int guessPin = in.nextInt();
+
+                    if (guessPin < 100 || guessPin > 999) {
+                        System.out.println("Alen: A 3-DIGIT PIN! That means 100 to 999!");
+                        continue;
+                    }
+
+                    tries--;
+                    int g1 = guessPin / 100;
+                    int g2 = (guessPin / 10) % 10;
+                    int g3 = guessPin % 10;
+
+                    int exactMatches = 0;
+                    if (g1 == d1) exactMatches++;
+                    if (g2 == d2) exactMatches++;
+                    if (g3 == d3) exactMatches++;
+
+                    if (exactMatches == 3) {
+                        System.out.println("Alen: ACCESS GRANTED?! Impossible! You hacked my vault (" + pin + ")! Well I don't care. it's empty anyways LOL");
+                        System.out.println("Enter 1 for a rematch, or any other number to go back to the main menu:");
+                        int c = in.nextInt();
+                        if (c == 1) {
+                            pin = (int)(Math.random() * 900) + 100;
+                            d1 = pin / 100;
+                            d2 = (pin / 10) % 10;
+                            d3 = pin % 10;
+                            tries = 6;
+                            continue;
+                        } else {
+                            break;
+                        }
+                    } else if (tries == 0) {
+                        System.out.println("Alen: SYSTEM LOCKED! My PIN was " + pin + ". Nice try, rookie hacker!");
+                        System.out.println("Enter 1 for a rematch, or any other number to go back to the main menu:");
+                        int c = in.nextInt();
+                        if (c == 1) {
+                            pin = (int)(Math.random() * 900) + 100;
+                            d1 = pin / 100;
+                            d2 = (pin / 10) % 10;
+d3 = pin % 10;
+tries = 6;
+continue;
+} else {
+break;
+}
+} else {
+System.out.println("Alen: " + exactMatches + " out of 3 digits are in the exact right position!");
+}
+}
+} else if (choice == 0) {
+System.out.println("Alen: Logging off! Come back when you're ready to lose again.");
+end = true;
+} else {
+System.out.println("Alen: That's not on the menu! Pick 1, 2, 3, or 0.");
+}
+}
+in.close();
+}
+}
